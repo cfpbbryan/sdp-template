@@ -1,0 +1,6 @@
+.databricks/
+__pycache__/
+*.pyc
+
+# Targets, with bucket names. Each computer keeps its own.
+targets/*.local.yml

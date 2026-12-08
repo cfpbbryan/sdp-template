@@ -1,0 +1,16 @@
+# Silver rules for YOUR_TABLE, checked after the casts. One file per table.
+# expect_or_drop removes the record; expect keeps it and counts it in the event log.
+
+expect_or_drop:
+  # CHANGE_ME → the key every record needs
+  # has_id: "id IS NOT NULL"
+
+# Optional: rules worth counting but not dropping, e.g. a value in range.
+# expect:
+#   rate_in_range: "rate BETWEEN 0 AND 25"
+
+# Optional: rules that stop the pipeline when one record breaks them. Use
+# when a partial load would mislead. It stops every table in the dataset
+# until you skip the bad file (doc/procedures/skip_bad_file.md).
+# expect_or_fail:
+#   file_has_rows: "id IS NOT NULL"

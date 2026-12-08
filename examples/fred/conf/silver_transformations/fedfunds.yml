@@ -1,0 +1,12 @@
+# Silver selects for fedfunds: bronze columns are all strings; silver casts them.
+# ingest_time comes from the time stamp the ingest job adds to the file
+# name (fedfunds_20261104_120000.xml), so rebuilds keep the same order.
+# SCD2 orders versions by it (sequence_by in onboarding.yml).
+
+- target_table: fedfunds_history
+  select_exp:
+    - "cast(observation_date as date) as observation_date"
+    # Percent: 4.33 = 4.33%.
+    - "cast(FEDFUNDS as double) as FEDFUNDS"
+    - "to_timestamp(regexp_extract(source_file, '_([0-9]{8}_[0-9]{6})\\.', 1), 'yyyyMMdd_HHmmss') as ingest_time"
+    - "source_file"

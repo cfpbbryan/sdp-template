@@ -1,0 +1,116 @@
+# The team targets: dev, staging and prod. Copy to targets/; git ignores it,
+# so bucket names and your name stay on this computer. Uncomment the targets
+# you deploy to, and change CHANGE_ME. Your own dev prefix goes in
+# targets.me.local.yml.
+#
+# For the treasury dataset, in a bundle named treasury, for Jim:
+#
+# - dev       dev_jim_treasury        Jim's own copy, from his branch
+# - staging   staging_treasury        one copy, from a tag, by the lead
+# - prod      treasury                one copy, from a tag, by the lead
+#
+# Each catalog keeps its data in s3://<bucket>/catalogs/<catalog>/.
+# For another folder, set bucket_folder in a target's variables, e.g. team_a/catalogs.
+#
+# Optional: keep a dataset's raw.inbox or raw.files in S3, as external
+# volumes. Left commented, Databricks manages them. To turn it on, uncomment
+# in a target:
+#
+# - inbox_bucket and files_bucket, under variables
+# - resources, with the volumes you want. Replace YOUR_DATASET.
+#
+# Choose before a dataset's first deploy: switching later recreates the
+# volume, and its files are lost. An admin makes an external location on each
+# bucket, and grants the deployer CREATE EXTERNAL VOLUME on it. Object Lock
+# suits the files bucket, not the inbox: the router removes inbox files.
+targets:
+#   dev:
+#     # A failed pipeline update stops, no retries.
+#     presets:
+#       pipelines_development: true
+#     workspace:
+#       profile: dev
+#       # No root_path: it defaults to your home folder, so each developer
+#       # deploys a separate copy. Staging and prod share one.
+#     variables:
+#       # catalog_prefix is in targets.me.local.yml: it differs for each person.
+#       catalog_bucket: CHANGE_ME → the bucket name only, e.g. foobar
+#       # inbox_bucket: CHANGE_ME → the bucket name only
+#       # files_bucket: CHANGE_ME → the bucket name only
+#       team_group: CHANGE_ME → the team's group
+#       warehouse_id: CHANGE_ME → the SQL warehouse's id   # Only Genie uses it, to run its queries
+#     # resources:
+#     #   volumes:
+#     #     YOUR_DATASET_raw_inbox:
+#     #       volume_type: EXTERNAL
+#     #       storage_location: s3://${var.inbox_bucket}/volumes/${var.catalog_prefix}YOUR_DATASET/inbox/
+#     #     YOUR_DATASET_raw_files:
+#     #       volume_type: EXTERNAL
+#     #       storage_location: s3://${var.files_bucket}/volumes/${var.catalog_prefix}YOUR_DATASET/files/
+#
+#   staging:
+#     presets:
+#       pipelines_development: true
+#     workspace:
+#       profile: staging
+#       # One shared copy: its state lives here, not in your home folder.
+#       # CHANGE_ME: a folder only the lead and backup can write to. Not Shared:
+#       # everyone can write there.
+#       root_path: /Workspace/CHANGE_ME/.bundle/${bundle.name}/${bundle.target}
+#     permissions:
+#       - group_name: CHANGE_ME → the lead's group, for lead and backup
+#         level: CAN_MANAGE
+#       - group_name: ${var.team_group}
+#         level: CAN_VIEW
+#     variables:
+#       catalog_prefix: staging_
+#       catalog_bucket: CHANGE_ME → the bucket name only
+#       # inbox_bucket: CHANGE_ME → the bucket name only
+#       # files_bucket: CHANGE_ME → the bucket name only
+#       team_group: CHANGE_ME → the team's group
+#       warehouse_id: CHANGE_ME → the SQL warehouse's id   # Only Genie uses it, to run its queries
+#
+#       # true: read prod's raw.files. false: read staging's own.
+#       point_to_prod: false
+#     # resources:
+#     #   volumes:
+#     #     YOUR_DATASET_raw_inbox:
+#     #       volume_type: EXTERNAL
+#     #       storage_location: s3://${var.inbox_bucket}/volumes/${var.catalog_prefix}YOUR_DATASET/inbox/
+#     #     YOUR_DATASET_raw_files:
+#     #       volume_type: EXTERNAL
+#     #       storage_location: s3://${var.files_bucket}/volumes/${var.catalog_prefix}YOUR_DATASET/files/
+#
+#   prod:
+#     workspace:
+#       profile: prod
+#       # CHANGE_ME: a folder only the lead and backup can write to. Not Shared:
+#       # everyone can write there.
+#       root_path: /Workspace/CHANGE_ME/.bundle/${bundle.name}/${bundle.target}
+#     # Jobs and pipelines run as the service principal, not as whoever deployed.
+#     run_as:
+#       service_principal_name: ${var.run_as}
+#     permissions:
+#       - group_name: CHANGE_ME → the lead's group, for lead and backup
+#         level: CAN_MANAGE
+#       # The sp's ingest job starts the pipeline.
+#       - service_principal_name: ${var.run_as}
+#         level: CAN_RUN
+#       - group_name: ${var.team_group}
+#         level: CAN_VIEW
+#     variables:
+#       catalog_prefix: ""
+#       run_as: CHANGE_ME → the sp's application id
+#       catalog_bucket: CHANGE_ME → the bucket name only
+#       # inbox_bucket: CHANGE_ME → the bucket name only
+#       # files_bucket: CHANGE_ME → the bucket name only
+#       team_group: CHANGE_ME → the team's group
+#       warehouse_id: CHANGE_ME → the SQL warehouse's id   # Only Genie uses it, to run its queries
+#     # resources:
+#     #   volumes:
+#     #     YOUR_DATASET_raw_inbox:
+#     #       volume_type: EXTERNAL
+#     #       storage_location: s3://${var.inbox_bucket}/volumes/${var.catalog_prefix}YOUR_DATASET/inbox/
+#     #     YOUR_DATASET_raw_files:
+#     #       volume_type: EXTERNAL
+#     #       storage_location: s3://${var.files_bucket}/volumes/${var.catalog_prefix}YOUR_DATASET/files/

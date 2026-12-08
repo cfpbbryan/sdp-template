@@ -1,0 +1,33 @@
+# Glossary
+
+- **Files**
+  - **Bad File:** we mark bad files so we never load them.
+  - **Downgraded File:** A prod file stripped to only have format, encoding and header.
+  - **Inbox:** The drop zone. A file lands here, and the router moves it on.
+  - **raw.files:** The permanent record of every file that arrived. Nothing in it is ever deleted.
+  - **Router:** Moves a file from the inbox to **raw.files**, and adds a timestamp to the filename.
+  - **Unknown File:** a file the router skips because it couldn't recognize the filename.
+- **Full Refresh:** Rebuilds every table from **raw.files**. This is extremely expensive on large data; please ask first.
+- **Govern:** Regarding the **govern_catalogs.ps1** script: binds the catalog to its workspace, isolates it, and turns on classification and monitoring.
+- **Govern:** Regarding an AWS S3 bucket: make it a write-only bucket. Files can be added but never edited nor deleted.
+- **Layers**
+  - **Bronze:** The first table layer. All records, always strings.
+  - **Silver:** Clean tables that have been transformed and passed data quality expectations.
+  - **Gold:** Tables built from pure SQL code. Joins, windows, and all SQL functions work fine here.
+- **PR:** pull request. A request to merge a branch into master.
+- **SDP:** SDP Meta is the Databricks Labs project you're using.
+- **Settings**
+  - **Apply Settings:** Load all your settings from **conf/** so they can be used in the job.
+  - **DDL:** A file that lists a table's column names and types. Use for a file with no header row.
+  - **Expectations:** Data quality rules, one file per table for bronze and silver.
+    - **expect:** Counts a bad record.
+    - **expect_or_drop:** Removes a bad record.
+    - **expect_or_fail:** Stops the pipeline.
+  - **Onboarding:** sdp-meta's name for loading your settings.
+    - **conf/onboarding.yml:** One entry per table.
+  - **Settings Tables:** The dataflowspec tables the apply settings job loads from **conf/**.
+  - **Transformations:** **conf/silver_transformations/YOUR_TABLE.yml**, one file per table. The select lines that cast bronze's strings into silver's typed columns.
+- **Table Types:** Slowly changing dimension. How a table treats a record that changes.
+  - **SCD1:** Type 1. The latest version of each record, without full history. Old records are **not** removed.
+  - **SCD2:** Type 2. Full history tables (**__START_AT** and **__END_AT**).
+- **Target:** A place to deploy, usually a workspace: dev, staging or prod.

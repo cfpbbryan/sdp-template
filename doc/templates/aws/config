@@ -1,0 +1,26 @@
+# AWS CLI profiles, one per target. Fill in the YOUR_ blanks; the regions and
+# output never change.
+
+[profile dev]
+sso_start_url = https://YOUR_SSO_ID.awsapps.com/start
+sso_region = us-east-1
+sso_account_id = YOUR_ACCOUNT_ID
+sso_role_name = YOUR_ROLE_NAME
+region = us-east-1
+output = json
+
+[profile staging]
+sso_start_url = https://YOUR_SSO_ID.awsapps.com/start
+sso_region = us-east-1
+sso_account_id = YOUR_ACCOUNT_ID
+sso_role_name = YOUR_ROLE_NAME
+region = us-east-1
+output = json
+
+[profile prod]
+sso_start_url = https://YOUR_SSO_ID.awsapps.com/start
+sso_region = us-east-1
+sso_account_id = YOUR_ACCOUNT_ID
+sso_role_name = YOUR_ROLE_NAME
+region = us-east-1
+output = json

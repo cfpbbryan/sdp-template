@@ -1,0 +1,8 @@
+# Your own settings for the team targets. Copy to targets/; git ignores it.
+# It adds to the dev target in targets.team.local.yml, so set that up first.
+# Only your own values go here, so the team file can be shared.
+targets:
+  dev:
+    variables:
+      # Your first name keeps your copy apart from everyone else's.
+      catalog_prefix: dev_CHANGE_ME_   # → your first name, e.g. dev_jim_

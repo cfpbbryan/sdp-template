@@ -1,0 +1,3 @@
+# YOUR_DATASET settings for sdp-meta. One entry per table.
+# The apply settings job turns this file into the settings tables.
+# Keys end in _all: every target reads the same ones.

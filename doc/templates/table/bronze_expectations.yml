@@ -1,0 +1,27 @@
+# Bronze rules for YOUR_TABLE. One file per table.
+# Columns are strings. try_cast tests whether one reads as a number or date.
+# expect_or_drop removes the record; expect keeps it and counts it in the event log.
+# Each rule is SQL that is true for a good record.
+
+# Records from this table's files are dropped. One line per bad file, e.g.
+# '%/YOUR_TABLE_20261107_150000.json'. '%/none' keeps the list from being empty.
+# See doc/procedures/skip_bad_file.md.
+expect_or_drop:
+  not_a_bad_file: >-
+    NOT source_file LIKE ANY (
+      '%/none'
+    )
+  # Optional: a rule every good record passes. try_cast gives null for a
+  # value that doesn't read as a number.
+  # id_is_number: "try_cast(id AS BIGINT) IS NOT NULL"
+
+# Optional: rules worth counting but not dropping, e.g. a JSON field that
+# didn't fit. Auto Loader puts it in _rescued_data.
+# expect:
+#   no_rescued_data: "_rescued_data IS NULL"
+
+# Optional: rules that stop the pipeline when one record breaks them. Use
+# when a partial load would mislead. It stops every table in the dataset
+# until you skip the bad file (doc/procedures/skip_bad_file.md).
+# expect_or_fail:
+#   has_key: "id IS NOT NULL"

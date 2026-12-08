@@ -1,0 +1,64 @@
+# sdp-template: one bundle for one dataset, built with sdp-meta
+# (Databricks Labs). It has its own folder: datasets/<dataset>/resources.yml,
+# conf/, tables/, fetch.yml. Shared code is in shared/. Each target has
+# its own file in targets/.
+# Deploy with:
+#   databricks bundle deploy -t <target>
+#
+# No default target: every command names one with -t.
+# Targets go in git-ignored files in targets/, copied from
+# doc/templates/target/: targets.free.local.yml, or targets.team.local.yml plus targets.me.local.yml.
+
+bundle:
+  # Change to the dataset's name, e.g. treasury.
+  # The name sets where the bundle keeps its state.
+  name: YOUR_BUNDLE
+
+include:
+  - targets/*.yml
+  # One level only; ** does not recurse.
+  - "datasets/*/resources.yml"
+  # Genie agents: uncomment after a dataset's first load, when its tables
+  # exist. Until then a deploy fails on them. See doc/procedures/add_genie.md.
+  # - "datasets/*/genie.yml"
+
+sync:
+  exclude:
+    - tools/
+
+variables:
+  # Empty on purpose: free and prod need it. Dev sets its prefix in
+  # targets.me.local.yml, and tools/bundle_plan.ps1 stops an empty one.
+  catalog_prefix:
+    description: Put before every catalog name, e.g. dev_. Set by each target; empty on free and prod.
+    default: ""
+  point_to_prod:
+    description: true - the pipelines read prod's raw.files, e.g. treasury.raw.files. Only staging sets it. false - they read the target's own raw.files.
+    default: "false"
+  run_as:
+    description: Who runs the jobs and pipelines, and gets ALL_PRIVILEGES on each catalog. The deployer, except on prod, which sets the sp's application id.
+    default: ${workspace.current_user.userName}
+  team_group:
+    description: The team's group. Reads every table. Set by dev, staging and prod; free uses account users.
+    default: account users
+  catalog_bucket:
+    description: The S3 bucket that holds this target's catalogs, in bucket_folder. Set by dev, staging and prod; free has none.
+    default: ""
+  bucket_folder:
+    description: The folder in catalog_bucket that holds each catalog's own folder. Slashes are fine, e.g. team_a/catalogs. Never empty.
+    default: catalogs
+  inbox_bucket:
+    description: The S3 bucket for raw.inbox volumes kept in S3. Only for a target that turns that on, see doc/templates/target/targets.team.local.yml.
+    default: ""
+  files_bucket:
+    description: The S3 bucket for raw.files volumes kept in S3. Only for a target that turns that on, see doc/templates/target/targets.team.local.yml.
+    default: ""
+  warehouse_id:
+    description: The SQL warehouse that runs the Genie agent's queries. Set it when the dataset has a genie.yml.
+    default: ""
+  sdp_meta_dependency:
+    description: The sdp-meta package. Installed by the onboarding job and by the pipeline's runner notebook.
+    default: databricks-labs-sdp-meta==0.1.0
+  sdp_meta_version:
+    description: Tag on every pipeline, so the sdp-meta app and tag search find them.
+    default: "0.1.0"

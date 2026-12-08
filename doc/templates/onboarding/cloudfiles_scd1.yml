@@ -1,0 +1,47 @@
+
+- data_flow_id: "CHANGE_ME → 1 for the first table, 2 for the next, and so on"
+  data_flow_group: YOUR_DATASET
+  source_system: YOUR_DATASET
+  source_format: cloudFiles
+  source_details:
+    # Odd, but it keeps the catalog name out of this file. Apply settings
+    # turns ${workspace.file_path}/conf into /Volumes/<catalog>/sdp_meta/conf/conf,
+    # and the three ../ climb back to /Volumes/<catalog>/.
+    source_path_all: "${workspace.file_path}/conf/../../../raw/files/YOUR_TABLE/"
+    # Only for files with no header row: a .ddl file naming the columns, one per
+    # line, e.g. "id string," then "name string". Every type is string. Casts
+    # happen in silver, never in bronze.
+    # source_schema_path: "${workspace.file_path}/conf/ddl/YOUR_TABLE.ddl"
+    source_metadata:
+      include_autoloader_metadata_column: "True"
+      autoloader_metadata_col_name: source_metadata
+      select_metadata_cols:
+        source_file: "_metadata.file_path"
+  # Schema only. The pipeline adds its catalog.
+  bronze_database_all: bronze
+  bronze_table: YOUR_TABLE
+  bronze_table_comment: "CHANGE_ME → what one record is, e.g. Every record from every yieldCurve file, as strings."
+  # Rules for bronze records, in conf/bronze_expectations/YOUR_TABLE.yml.
+  bronze_data_quality_expectations_json_all: "${workspace.file_path}/conf/bronze_expectations/YOUR_TABLE.yml"
+  # sdp-meta needs this key when a rules file is set. Empty: no quarantine table.
+  bronze_quarantine_table: ""
+  bronze_reader_options:
+    cloudFiles.format: "CHANGE_ME → csv, json or xml"
+    cloudFiles.inferColumnTypes: "false"
+    cloudFiles.rescuedDataColumn: "_rescued_data"
+    # CHANGE_ME → any options your format needs, e.g. for xml: rowTag.
+    # All options: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/options
+  # Schema name only, no catalog. The pipeline adds it.
+  silver_database_all: silver
+  silver_table: YOUR_TABLE
+  silver_table_comment: "CHANGE_ME → what one record is, e.g. Lookup of account type names: one record per code. A reload updates a record in place, and no record is removed."
+  # Rules for this table's silver records.
+  silver_data_quality_expectations_json_all: "${workspace.file_path}/conf/silver_expectations/YOUR_TABLE.yml"
+  # Skip deletes in bronze (e.g. removing a bad file's records) instead of failing.
+  silver_reader_options:
+    skipChangeCommits: "true"
+  silver_transformation_json_all: "${workspace.file_path}/conf/silver_transformations/YOUR_TABLE.yml"
+  silver_cdc_apply_changes:
+    keys: ["CHANGE_ME → the column that names one record, e.g. code"]
+    sequence_by: "ingest_time"
+    scd_type: "1"
