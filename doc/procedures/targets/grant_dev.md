@@ -1,8 +1,8 @@
 # Grant Dev Access
 
-An admin gives the developers' group the two grants a dev's first deploy
-needs: to create a catalog, and to put its storage in the dev bucket. A
-dev with only one of them can't deploy.
+An admin gives the developers' group the two grants a first deploy needs:
+create a catalog, and put its storage in the dev bucket. With only one, a
+dev can't deploy.
 
 ## Prerequisites
 
@@ -10,23 +10,22 @@ dev with only one of them can't deploy.
    location.
 2. The dev bucket's external location exists. Its name is
    **YOUR_LOCATION**.
-3. The developers share a group, **YOUR_GROUP**. It's the team group in
-   the targets file.
-4. A running SQL warehouse. With none, use the CLI [commands](#commands)
+3. The developers share a group, **YOUR_GROUP**. It's the team group in the
+   targets file.
+4. A running SQL warehouse. Without one, use the [commands](#commands)
    below.
 
 ## Steps
 
-1. Grant **CREATE CATALOG** on the metastore to **YOUR_GROUP**. Run the
-   [SQL](#sql) below, or use the metastore's **Permissions** tab.
-2. Grant **CREATE MANAGED STORAGE** on **YOUR_LOCATION** to
-   **YOUR_GROUP**. Run the [SQL](#sql) below, or use the location's
-   **Permissions** tab.
+1. Grant **CREATE CATALOG** on the metastore to **YOUR_GROUP**.
+   - Run the [SQL](#sql) below, or use the metastore's **Permissions** tab.
+2. Grant **CREATE MANAGED STORAGE** on **YOUR_LOCATION** to **YOUR_GROUP**.
+   - Run the [SQL](#sql) below, or use the location's **Permissions** tab.
 3. Show the grants. Check: the metastore lists **CREATE CATALOG** for the
    group, and the location lists **CREATE MANAGED STORAGE**.
-4. Ask a dev to deploy, with [dev_team.md](dev_team.md). Check: the deploy
-   makes the dev's catalog, e.g. **dev_jim_treasury**. If it fails, the
-   error names the missing privilege.
+4. Ask a dev to deploy: [dev_team.md](dev_team.md). Check: the deploy makes
+   the dev's catalog, e.g. **dev_jim_treasury**.
+   - If it fails, the error names the missing privilege.
 5. End.
 
 ## SQL
@@ -44,9 +43,8 @@ SHOW GRANTS `YOUR_GROUP` ON EXTERNAL LOCATION YOUR_LOCATION;
 
 ## Commands
 
-The same grants with the CLI, for when no SQL warehouse is running. The
-privilege names use underscores. **YOUR_METASTORE_ID** comes from the first
-command.
+The same grants with the CLI, for when no SQL warehouse runs. The privilege
+names use underscores. **YOUR_METASTORE_ID** comes from the first command.
 
 ```
 databricks metastores current

@@ -59,7 +59,7 @@ tools/                                         bundle_plan.ps1, govern_catalogs.
 
 | Task                                    | Procedure                                              |
 |-----------------------------------------|--------------------------------------------------------|
-| Set up a computer and the CLI           | doc/procedures/setup.md                                |
+| Set up a laptop and the CLI             | doc/procedures/setup.md                                |
 | Start a dataset's repo from this one    | doc/procedures/start_repo.md                           |
 | Add an empty dataset                    | doc/procedures/build_dataset/add_empty_dataset.md      |
 | Add a table to an existing dataset      | doc/procedures/build_dataset/add_table.md              |

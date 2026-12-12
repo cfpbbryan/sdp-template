@@ -3,6 +3,6 @@
 # The procedures run Python as py, as on Windows.
 Set-Alias py python3
 
-# The procedures open files with edit. For VS Code: Set-Alias edit code
-# (In VS Code, run "Shell Command: Install 'code' command in PATH" first.)
-Set-Alias edit vim
+# The procedures open files with edit. Uncomment the line for your editor.
+# Set-Alias edit code
+# Set-Alias edit vim

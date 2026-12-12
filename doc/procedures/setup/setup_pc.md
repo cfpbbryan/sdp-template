@@ -4,12 +4,11 @@
 
 ## Choose an Editor
 
-The procedures open files with **edit**. Your profile decides which editor
-that is. Pick one:
+The **edit** alias calls the editor you pick below.
 
-- **VS Code:** the easiest for most people. Installs with scoop.
-- **Notepad:** already on Windows. Nothing to install.
-- **Vim:** for people who know it. Installs with scoop.
+- **VS Code:** easiest for most people.
+- **Notepad:** nothing to install.
+- **Vim:** for people who know it.
 
 ## A. Install the Tools
 
@@ -17,11 +16,11 @@ that is. Pick one:
 2. Install scoop.
 3. Add scoop extras bucket.
 4. Install PowerShell, WezTerm and posh-git.
-5. Install your editor, unless it's Notepad.
+5. Install your editor.
 6. Install the GNU tools and dos2unix.
 7. Install the Databricks CLI.
 8. Install the AWS CLI.
-9. Install PyYAML. The upload tool needs it.
+9. Install PyYAML.
 
 ```
 winget install Git.Git Python.Python.3.13
@@ -29,7 +28,7 @@ irm get.scoop.sh | iex
 scoop bucket add extras
 scoop install pwsh wezterm posh-git
 
-# Install only the editor you use
+# The editor you picked.
 scoop install vscode
 scoop install vim
 
@@ -42,10 +41,11 @@ py -m pip install pyyaml
 ## B. Set Up PowerShell
 
 1. Open the new PowerShell (pwsh).
-2. Clone your team's repo, or this one if you maintain it. It holds the templates.
-3. Add the profile template to your PowerShell profile.
-4. In the profile, uncomment the **edit** line for your editor, and leave
-   the others commented. Then reload the profile.
+   - Run all procedures in **pwsh**, not Command Prompt or Windows PowerShell 5.1.
+2. Clone the repo.
+3. Append the profile template to your PowerShell profile.
+4. In the profile, uncomment your editor's **edit** line.
+5. Reload the profile.
 
 ```
 pwsh
@@ -59,18 +59,17 @@ notepad $PROFILE
 
 ## C. Copy the Settings
 
-1. Copy the WezTerm template to your home folder, unless you have one.
-2. Copy the VS Code settings template, if you use VS Code. Warning: the
-   copy overwrites your settings. If you have settings already, add the
-   template's lines to yours instead.
-3. Add the AWS config template to your AWS config.
-4. In the config, fill in the **YOUR_** blanks for **dev**, **staging** and
-   **prod**.
+1. Copy the WezTerm template to your home folder.
+2. If you use VS Code, copy its settings template.
+   > **Warning:** the copy overwrites your settings. If you have some, merge
+   > them instead.
+3. Append the AWS template to your AWS config.
+4. In the config, fill in the **YOUR_** blanks.
 5. End.
 
 ```
 cp doc/templates/pc/wezterm.lua ~/.wezterm.lua
-cp doc/templates/pc/vscode_settings.jsonc $env:APPDATA/Code/User/settings.json
+cp doc/templates/vscode/settings.jsonc $env:APPDATA/Code/User/settings.json
 mkdir ~/.aws
 cat doc/templates/aws/config >> ~/.aws/config
 edit ~/.aws/config

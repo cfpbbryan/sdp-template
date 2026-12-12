@@ -19,14 +19,14 @@ release follows [lead.md](lead.md).
    the tags.
 3. Switch to the tag.
 4. Choose where the volumes go.
-   - For S3, do [s3_volumes.md](../targets/s3_volumes.md) for staging and
+   - For S3 → Do [s3_volumes.md](../targets/s3_volumes.md) for staging and
      prod now.
 5. Check the plan, deploy staging, and check again.
 6. Govern staging.
 7. Check the plan, deploy prod, and check again.
 8. Govern prod, with the staging workspace id.
-9. Run apply settings on prod. The ingest job and the
-   pipeline start when the files land.
+9. Run apply settings on prod. The ingest job and pipeline start when the
+   files land.
 10. Switch back to master.
 11. End.
 

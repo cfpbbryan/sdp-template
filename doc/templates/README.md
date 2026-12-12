@@ -25,8 +25,10 @@ Nothing should be left.
 Each new kind of thing adds a folder here, and a line to this list
 saying what it is for.
 
-- [pc/](pc/profile.ps1): PowerShell profile lines, plus [a WezTerm config](pc/wezterm.lua) and [VS Code settings](pc/vscode_settings.jsonc).
+- [pc/](pc/profile.ps1): PowerShell profile lines, plus [a WezTerm config](pc/wezterm.lua).
 - [mac/](mac/profile.ps1): PowerShell profile lines, for a Mac.
+- [vscode/](vscode/settings.jsonc): VS Code settings.
+- [databricks/](databricks/databrickscfg): Databricks CLI profiles for dev, staging and prod. Fill in the blanks.
 - [aws/](aws/config): AWS CLI profiles for dev, staging and prod, with single sign-on. Fill in the blanks.
 - [genie/](genie/sdp-template/SKILL.md): a Genie Code skill that points at AGENTS.md.
 - [target/](target/): targets.free.local.yml for free, targets.team.local.yml for dev, staging and prod with targets.me.local.yml for your own prefix, plus [the catalog's targets section](target/catalog_targets.yml).

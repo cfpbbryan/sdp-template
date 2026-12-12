@@ -2,22 +2,22 @@
 
 # Merge and Release
 
-The team lead's everyday loop: merge a developer's change into master, then
-release it to staging, then to prod.
+The team lead's everyday loop: merge a change, release to staging, then prod.
 
 ## Prerequisites
 
 1. [staging_team.md](../targets/staging_team.md) and
    [prod_team.md](../targets/prod_team.md): staging and prod are set up.
-2. The first time, do [first_release.md](first_release.md) instead of B
-   and C.
+2. First release? → Do [first_release.md](first_release.md) instead of B and C.
 
 ## A. Merge
 
-1. Review the change. For a PR, read it on GitHub. For a branch
-   in the repo, switch to it and read the changes.
-2. Merge it into master. For a PR, click **Merge pull request**.
-   For a branch, merge it yourself and push.
+1. Review the change.
+   - A PR? → Read it on GitHub.
+   - A branch? → Switch to it and read the changes.
+2. Merge it into master.
+   - A PR? → Click **Merge pull request**.
+   - A branch? → Merge it and push.
 3. Switch to master, and pull.
 
 ```
@@ -40,7 +40,7 @@ git pull
 3. Switch to the tag.
 4. Check the plan. It shows only what the release changes.
 5. Deploy.
-6. Check the plan again. All show unchanged.
+6. Check the plan again. Check: all show unchanged.
 7. Run apply settings, then the pipeline.
 8. Check the pipeline run is green, and its silver tables have records.
 9. Switch back to master.
@@ -69,9 +69,9 @@ git switch master
 2. Switch to the tag.
 3. Check the plan. It shows only what the release changes.
 4. Deploy.
-5. Check the plan again. All show unchanged.
-6. Conditional: when the dataset has a fetch job, start its schedule in the
-   GUI. It deploys paused.
+5. Check the plan again. Check: all show unchanged.
+6. Start the fetch job's schedule in the GUI. It deploys paused.
+   - No fetch job? → Skip this step.
 7. Switch back to master.
 8. End.
 

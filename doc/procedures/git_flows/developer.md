@@ -2,8 +2,7 @@
 
 # Make a Change
 
-A developer's everyday loop: branch, test in your dev, then share the
-change so it reaches master.
+A developer's everyday loop: branch, test in dev, commit and push.
 
 ## Prerequisites
 
@@ -23,11 +22,10 @@ change so it reaches master.
 
 ## C. Share
 
-1. Push your branch. Where it goes depends on how you cloned:
-   - A fork of the repo: push to your fork, then open a 
-     PR into the repo's master. The lead merges it.
-   - A clone of the repo: push the branch there. The lead merges it,
-     or you do, if your team lets developers merge.
+1. Push your branch.
+   - Cloned a fork? → Open a PR into the repo's master. The lead merges it.
+   - Cloned the repo? → The lead merges it, or you, if your team lets
+     developers merge.
 2. Check: the change is in the repo's master.
 3. Switch to master, and pull.
 4. Delete your branch.
